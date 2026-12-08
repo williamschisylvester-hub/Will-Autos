@@ -1,0 +1,236 @@
+
+/* =========================================
+   WILL AUTO'S LTD
+   GLOBAL STYLES AND TYPOGRAPHY
+========================================= */
+
+
+/* =========================================
+   1. GOOGLE FONTS
+========================================= */
+
+@import url("https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&display=swap");
+
+@import "tailwindcss";
+
+
+/* =========================================
+   2. GLOBAL DESIGN VARIABLES
+========================================= */
+
+:root {
+    font-family: "Inter", sans-serif;
+
+    color: #F5F1E9;
+    background: #090909;
+
+    font-synthesis: none;
+    text-rendering: optimizeLegibility;
+
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+
+    --color-black: #090909;
+    --color-dark: #10100F;
+    --color-dark-soft: #171613;
+
+    --color-gold: #C9A46A;
+    --color-gold-light: #E5C99A;
+    --color-gold-dark: #987747;
+
+    --color-white: #F5F1E9;
+    --color-ivory: #E9E1D4;
+
+    --color-muted: #A9A297;
+
+    --font-main: "Inter", sans-serif;
+    --font-display: "Cormorant Garamond", Georgia, serif;
+}
+
+
+/* =========================================
+   3. UNIVERSAL RESET
+========================================= */
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 90px;
+}
+
+body {
+    margin: 0;
+
+    min-width: 320px;
+    min-height: 100vh;
+
+    background: var(--color-black);
+    color: var(--color-white);
+
+    font-family: var(--font-main);
+
+    overflow-x: hidden;
+}
+
+
+/* =========================================
+   4. TYPOGRAPHY
+========================================= */
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+    font-family: var(--font-display);
+    font-weight: 400;
+}
+
+p {
+    margin-top: 0;
+}
+
+strong,
+b {
+    font-weight: 700;
+}
+
+
+/* =========================================
+   5. LINKS AND BUTTONS
+========================================= */
+
+button,
+input,
+textarea,
+select {
+    font: inherit;
+}
+
+button {
+    cursor: pointer;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+button,
+a {
+    -webkit-tap-highlight-color: transparent;
+}
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+select:focus-visible {
+    outline: 2px solid var(--color-gold-light);
+    outline-offset: 4px;
+}
+
+
+/* =========================================
+   6. IMAGES AND MEDIA
+========================================= */
+
+img,
+video {
+    max-width: 100%;
+}
+
+img {
+    display: block;
+}
+
+
+/* =========================================
+   7. TEXT SELECTION
+========================================= */
+
+::selection {
+    background: var(--color-gold);
+    color: var(--color-black);
+}
+
+
+/* =========================================
+   8. SCROLLBAR
+========================================= */
+
+html {
+    scrollbar-width: thin;
+    scrollbar-color: var(--color-gold-dark) var(--color-black);
+}
+
+::-webkit-scrollbar {
+    width: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: var(--color-black);
+}
+
+::-webkit-scrollbar-thumb {
+    background: #80663F;
+    border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: var(--color-gold);
+}
+
+
+/* =========================================
+   9. FORM ELEMENTS
+========================================= */
+
+input,
+textarea,
+select {
+    color: var(--color-white);
+}
+
+input::placeholder,
+textarea::placeholder {
+    color: #827C72;
+}
+
+textarea {
+    resize: vertical;
+}
+
+
+/* =========================================
+   10. MOBILE AND ACCESSIBILITY
+========================================= */
+
+@media (max-width: 650px) {
+
+    html {
+        scroll-padding-top: 76px;
+    }
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    html {
+        scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+    }
+
+}

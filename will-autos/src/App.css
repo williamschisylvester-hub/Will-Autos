@@ -1,0 +1,1605 @@
+
+/* =========================================
+   WILL AUTO'S LTD
+   EDITORIAL AUTOMOTIVE EXPERIENCE
+   RESPONSIVE EDITION
+========================================= */
+
+
+/* =========================================
+   1. DESIGN VARIABLES
+========================================= */
+
+:root {
+    --black: #090909;
+    --dark: #10100F;
+    --dark-soft: #171613;
+    --dark-panel: #1D1B17;
+
+    --gold: #C9A46A;
+    --gold-light: #E5C99A;
+    --gold-dark: #987747;
+
+    --white: #F5F1E9;
+    --ivory: #E9E1D4;
+    --muted: #A9A297;
+    --muted-dark: #77736B;
+
+    --line: rgba(229, 201, 154, 0.17);
+    --white-line: rgba(255, 255, 255, 0.09);
+
+    --serif: "Cormorant Garamond", Georgia, serif;
+    --sans: "Inter", "Segoe UI", sans-serif;
+}
+
+
+/* =========================================
+   2. GLOBAL STYLES
+========================================= */
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 90px;
+}
+
+body {
+    min-width: 320px;
+    background: var(--black);
+    color: var(--white);
+    font-family: var(--sans);
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+}
+
+button,
+a {
+    font: inherit;
+    -webkit-tap-highlight-color: transparent;
+}
+
+button {
+    cursor: pointer;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+button:focus-visible,
+a:focus-visible {
+    outline: 2px solid var(--gold-light);
+    outline-offset: 4px;
+}
+
+::selection {
+    background: var(--gold);
+    color: var(--black);
+}
+
+.website {
+    width: 100%;
+    min-height: 100vh;
+    background: var(--black);
+    overflow: hidden;
+}
+
+img {
+    display: block;
+    max-width: 100%;
+}
+
+
+/* =========================================
+   3. CINEMATIC LOADING SCREEN
+========================================= */
+
+.loading-screen {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background:
+        radial-gradient(
+            ellipse at 50% 43%,
+            rgba(112, 83, 43, 0.19) 0%,
+            transparent 42%
+        ),
+        radial-gradient(
+            ellipse at bottom right,
+            rgba(83, 64, 37, 0.12),
+            transparent 45%
+        ),
+        linear-gradient(
+            135deg,
+            #11100D 0%,
+            #080807 52%,
+            #11100D 100%
+        );
+
+    overflow: hidden;
+}
+
+.loading-screen::before {
+    content: "";
+
+    position: absolute;
+    inset: 25px;
+
+    border: 1px solid rgba(201, 164, 106, 0.12);
+
+    pointer-events: none;
+}
+
+.loading-screen::after {
+    content: "";
+
+    position: absolute;
+    top: 0;
+    left: 50%;
+
+    width: 1px;
+    height: 100%;
+
+    background: linear-gradient(
+        to bottom,
+        transparent,
+        rgba(201, 164, 106, 0.10),
+        transparent
+    );
+
+    pointer-events: none;
+}
+
+.loader-content {
+    position: relative;
+    z-index: 2;
+
+    width: min(90%, 460px);
+
+    text-align: center;
+}
+
+.loader-logo {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 7px;
+
+    color: var(--white);
+
+    font-family: var(--serif);
+    font-size: 58px;
+    font-weight: 500;
+    letter-spacing: 9px;
+    line-height: 0.95;
+}
+
+.gold-text {
+    color: var(--gold-light);
+
+    font-family: var(--sans);
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 10px;
+}
+
+.loader-subtitle {
+    margin-top: 34px;
+
+    color: #B6AA98;
+    font-size: 9px;
+    font-weight: 500;
+    letter-spacing: 4px;
+    line-height: 1.8;
+}
+
+.loader-track {
+    width: 100%;
+    height: 2px;
+
+    margin-top: 43px;
+
+    background: rgba(255, 255, 255, 0.09);
+    overflow: hidden;
+}
+
+.loader-progress {
+    width: 0;
+    height: 100%;
+
+    background: linear-gradient(
+        90deg,
+        var(--gold-dark),
+        var(--gold-light)
+    );
+
+    animation: loaderProgress 2.3s ease-in-out forwards;
+}
+
+@keyframes loaderProgress {
+    to {
+        width: 100%;
+    }
+}
+
+.loader-status {
+    margin-top: 17px;
+
+    color: #827A6E;
+    font-size: 8px;
+    font-weight: 500;
+    letter-spacing: 3.5px;
+}
+
+.loader-bottom {
+    position: absolute;
+    bottom: 42px;
+    left: 5%;
+
+    width: 90%;
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    color: #8D8579;
+    font-size: 8px;
+    font-weight: 500;
+    letter-spacing: 2.5px;
+}
+
+.loader-bottom span:first-child {
+    color: var(--gold);
+}
+
+
+/* =========================================
+   4. MAIN NAVIGATION
+========================================= */
+
+.main-header {
+    position: absolute;
+    top: 0;
+    left: 0;
+
+    width: 100%;
+    height: 94px;
+
+    z-index: 100;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    padding: 0 6.5%;
+
+    background: linear-gradient(
+        to bottom,
+        rgba(7, 7, 6, 0.78),
+        rgba(7, 7, 6, 0.18),
+        transparent
+    );
+
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.brand-logo {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+
+    flex-shrink: 0;
+}
+
+.brand-symbol {
+    width: 39px;
+    height: 39px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border: 1px solid var(--gold-dark);
+    border-radius: 50%;
+
+    color: var(--gold-light);
+
+    font-family: var(--serif);
+    font-size: 26px;
+    font-weight: 500;
+}
+
+.brand-name {
+    color: var(--white);
+
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 2.8px;
+}
+
+.desktop-nav {
+    display: flex;
+    align-items: center;
+    gap: 42px;
+}
+
+.desktop-nav a {
+    position: relative;
+
+    color: rgba(245, 241, 233, 0.79);
+
+    font-family: var(--serif);
+    font-size: 18px;
+
+    white-space: nowrap;
+
+    transition: color 0.3s ease;
+}
+
+.desktop-nav a:hover,
+.desktop-nav .active-link {
+    color: var(--gold-light);
+}
+
+.desktop-nav a::after {
+    content: "";
+
+    position: absolute;
+    left: 0;
+    bottom: -9px;
+
+    width: 0;
+    height: 1px;
+
+    background: var(--gold);
+    transition: width 0.3s ease;
+}
+
+.desktop-nav a:hover::after,
+.desktop-nav .active-link::after {
+    width: 100%;
+}
+
+.header-button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 13px;
+
+    padding: 14px 21px;
+
+    border: 1px solid rgba(201, 164, 106, 0.65);
+
+    color: var(--gold-light);
+
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 1.8px;
+
+    white-space: nowrap;
+
+    transition: all 0.3s ease;
+}
+
+.header-button:hover {
+    background: var(--gold);
+    border-color: var(--gold);
+    color: var(--black);
+}
+
+.mobile-menu-button {
+    display: none;
+
+    background: transparent;
+    border: none;
+    color: var(--white);
+}
+
+
+/* =========================================
+   5. MOBILE NAVIGATION
+========================================= */
+
+.mobile-nav {
+    position: absolute;
+    top: 94px;
+    left: 0;
+
+    width: 100%;
+    z-index: 150;
+
+    display: flex;
+    flex-direction: column;
+
+    background: rgba(14, 13, 11, 0.98);
+    border-bottom: 1px solid var(--line);
+
+    overflow: hidden;
+    backdrop-filter: blur(16px);
+}
+
+.mobile-nav a {
+    padding: 19px 7%;
+
+    border-bottom: 1px solid var(--white-line);
+
+    color: var(--ivory);
+
+    font-family: var(--serif);
+    font-size: 21px;
+
+    transition: color 0.3s ease;
+}
+
+.mobile-nav a:hover {
+    color: var(--gold-light);
+}
+
+
+/* =========================================
+   6. CINEMATIC HERO SECTION
+========================================= */
+
+.hero-section {
+    position: relative;
+
+    width: 100%;
+    min-height: 720px;
+    height: 100svh;
+    max-height: 1100px;
+
+    overflow: hidden;
+
+    background: #100E0B;
+}
+
+.hero-image {
+    position: absolute;
+    inset: 0;
+
+    background-size: cover;
+    background-position: center 58%;
+    background-repeat: no-repeat;
+
+    transform: scale(1.01);
+    will-change: transform;
+}
+
+.hero-shade {
+    position: absolute;
+    inset: 0;
+
+    background:
+        linear-gradient(
+            90deg,
+            rgba(5, 5, 4, 0.76) 0%,
+            rgba(5, 5, 4, 0.14) 48%,
+            rgba(5, 5, 4, 0.68) 100%
+        ),
+        linear-gradient(
+            0deg,
+            rgba(5, 5, 4, 0.86) 0%,
+            transparent 36%,
+            rgba(5, 5, 4, 0.28) 100%
+        );
+}
+
+.hero-vignette {
+    position: absolute;
+    inset: 0;
+
+    background:
+        radial-gradient(
+            ellipse at center,
+            transparent 25%,
+            rgba(0, 0, 0, 0.48) 100%
+        );
+
+    pointer-events: none;
+}
+
+.hero-content {
+    position: relative;
+    z-index: 2;
+
+    width: 100%;
+    height: 100%;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+
+/* =========================================
+   7. OVERSIZED HERO TYPOGRAPHY
+========================================= */
+
+.hero-title {
+    position: absolute;
+    top: 24%;
+    left: 0;
+
+    width: 100%;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    pointer-events: none;
+
+    color: rgba(245, 241, 233, 0.72);
+
+    font-family: var(--serif);
+    font-size: clamp(65px, 13.5vw, 190px);
+    font-weight: 400;
+
+    line-height: 0.78;
+    letter-spacing: -8px;
+
+    text-align: center;
+    white-space: nowrap;
+
+    text-shadow: 0 8px 35px rgba(0, 0, 0, 0.18);
+}
+
+.title-second {
+    margin-top: 12px;
+
+    color: rgba(201, 164, 106, 0.79);
+}
+
+
+/* =========================================
+   8. VEHICLE SPECIFICATIONS
+========================================= */
+
+.vehicle-information {
+    position: absolute;
+    left: 3%;
+    right: 3%;
+    top: 52%;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    transform: translateY(-50%);
+}
+
+.vehicle-specs {
+    width: 205px;
+
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
+
+    min-width: 0;
+}
+
+.spec-item {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+}
+
+.spec-label {
+    color: var(--gold-light);
+
+    font-family: var(--serif);
+    font-size: 21px;
+}
+
+.spec-line {
+    width: 55px;
+    height: 1px;
+
+    background: var(--gold);
+}
+
+.spec-item strong {
+    color: var(--white);
+
+    font-family: var(--serif);
+    font-size: 16px;
+    font-weight: 500;
+}
+
+.spec-item small {
+    color: #D0C7B9;
+
+    font-family: var(--serif);
+    font-size: 14px;
+}
+
+.specs-right {
+    align-items: flex-end;
+}
+
+.specs-right .spec-item {
+    align-items: flex-end;
+    text-align: right;
+}
+
+.vehicle-spacer {
+    flex: 1;
+}
+
+
+/* =========================================
+   9. HERO BOTTOM
+========================================= */
+
+.hero-bottom {
+    position: absolute;
+    bottom: 39px;
+    left: 4.5%;
+    right: 4.5%;
+
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: end;
+}
+
+.hero-caption {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    grid-column: 2;
+}
+
+.caption-line {
+    width: 42px;
+    height: 1px;
+
+    margin-bottom: 13px;
+
+    background: var(--gold);
+}
+
+.hero-caption p {
+    max-width: 350px;
+
+    color: var(--ivory);
+
+    font-family: var(--serif);
+    font-size: 15px;
+
+    line-height: 1.5;
+    letter-spacing: 0.5px;
+    text-align: center;
+}
+
+.hero-controls {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+
+    grid-column: 1;
+    grid-row: 1;
+
+    color: var(--ivory);
+    font-size: 10px;
+    letter-spacing: 2px;
+}
+
+.hero-controls button {
+    width: 36px;
+    height: 36px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border: 1px solid rgba(201, 164, 106, 0.55);
+    border-radius: 50%;
+
+    background: rgba(0, 0, 0, 0.24);
+    color: var(--gold-light);
+
+    transition: all 0.3s ease;
+}
+
+.hero-controls button:hover:not(:disabled) {
+    background: var(--gold);
+    color: var(--black);
+}
+
+.hero-controls button:disabled {
+    opacity: 0.35;
+    cursor: not-allowed;
+}
+
+.scroll-link {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 11px;
+
+    grid-column: 3;
+    grid-row: 1;
+
+    color: var(--gold-light);
+
+    font-size: 9px;
+    font-weight: 600;
+    letter-spacing: 2px;
+
+    transition: color 0.3s ease;
+}
+
+.scroll-link:hover {
+    color: var(--white);
+}
+
+
+/* =========================================
+   10. COLLECTION SECTION
+========================================= */
+
+.collection-section {
+    padding: 115px 8% 105px;
+
+    background:
+        radial-gradient(
+            ellipse at 85% 15%,
+            rgba(112, 83, 43, 0.10),
+            transparent 35%
+        ),
+        linear-gradient(
+            135deg,
+            #151410,
+            #0A0A09 75%
+        );
+}
+
+.collection-heading {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+
+    gap: 35px;
+
+    padding-top: 50px;
+}
+
+.section-label {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    color: var(--gold);
+
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 3.2px;
+}
+
+.collection-heading h2 {
+    margin-top: 25px;
+
+    color: var(--white);
+
+    font-family: var(--serif);
+    font-size: clamp(39px, 5.2vw, 70px);
+    font-weight: 400;
+    line-height: 1.03;
+    letter-spacing: -1px;
+}
+
+.collection-heading h2 span {
+    color: var(--gold-light);
+}
+
+.collection-link {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+
+    padding-bottom: 10px;
+
+    border-bottom: 1px solid var(--gold-dark);
+
+    color: var(--gold-light);
+
+    font-size: 9px;
+    font-weight: 600;
+    letter-spacing: 2px;
+
+    white-space: nowrap;
+
+    transition: all 0.3s ease;
+}
+
+.collection-link:hover {
+    gap: 20px;
+    color: var(--white);
+}
+
+.collection-intro {
+    max-width: 570px;
+    margin-top: 35px;
+}
+
+.collection-intro p {
+    color: var(--muted);
+
+    font-size: 14px;
+    line-height: 2.1;
+}
+
+
+/* =========================================
+   11. ABOUT SECTION
+========================================= */
+
+.about-section {
+    position: relative;
+
+    min-height: 580px;
+
+    display: flex;
+    align-items: center;
+
+    padding: 110px 8%;
+
+    background:
+        linear-gradient(
+            90deg,
+            rgba(7, 7, 6, 0.97) 0%,
+            rgba(7, 7, 6, 0.83) 43%,
+            rgba(7, 7, 6, 0.48) 100%
+        ),
+        url(
+            "https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?auto=format&fit=crop&w=2000&q=85"
+        );
+
+    background-size: cover;
+    background-position: center;
+}
+
+.about-content {
+    max-width: 680px;
+}
+
+.about-content h2 {
+    margin: 27px 0;
+
+    color: var(--white);
+
+    font-family: var(--serif);
+    font-size: clamp(44px, 6.2vw, 80px);
+    font-weight: 400;
+    line-height: 1.02;
+    letter-spacing: -1px;
+}
+
+.about-content h2 span {
+    color: var(--gold-light);
+}
+
+.about-content p {
+    max-width: 530px;
+
+    color: #BDB5A8;
+
+    font-size: 14px;
+    line-height: 2.1;
+}
+
+.text-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 15px;
+
+    margin-top: 32px;
+    padding-bottom: 11px;
+
+    border-bottom: 1px solid var(--gold-dark);
+
+    color: var(--gold-light);
+
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 2px;
+
+    transition: all 0.3s ease;
+}
+
+.text-link:hover {
+    gap: 22px;
+    color: var(--white);
+}
+
+
+/* =========================================
+   12. CONTACT SECTION
+========================================= */
+
+.contact-section {
+    position: relative;
+
+    padding: 125px 8%;
+
+    background:
+        radial-gradient(
+            ellipse at 50% 35%,
+            rgba(119, 88, 43, 0.19),
+            transparent 48%
+        ),
+        linear-gradient(
+            145deg,
+            #14120E,
+            #090908 70%
+        );
+
+    border-top: 1px solid rgba(201, 164, 106, 0.12);
+
+    text-align: center;
+}
+
+.contact-section .section-label {
+    justify-content: center;
+}
+
+.contact-section h2 {
+    margin: 30px 0;
+
+    color: var(--white);
+
+    font-family: var(--serif);
+    font-size: clamp(50px, 7vw, 91px);
+    font-weight: 400;
+    letter-spacing: -1px;
+}
+
+.contact-section h2 span {
+    color: var(--gold-light);
+}
+
+.contact-section p {
+    max-width: 550px;
+    margin: 0 auto 38px;
+
+    color: var(--muted);
+
+    font-size: 14px;
+    line-height: 2;
+}
+
+.contact-section > a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 15px;
+
+    padding: 18px 29px;
+
+    background: var(--gold);
+    border: 1px solid var(--gold);
+
+    color: #11100D;
+
+    font-size: 9px;
+    font-weight: 800;
+    letter-spacing: 1.7px;
+
+    transition: all 0.3s ease;
+}
+
+.contact-section > a:hover {
+    background: var(--gold-light);
+    border-color: var(--gold-light);
+    transform: translateY(-4px);
+}
+
+
+/* =========================================
+   13. FOOTER
+========================================= */
+
+.main-footer {
+    min-height: 120px;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 25px;
+    padding: 32px 6.5%;
+
+    background: #070706;
+
+    border-top: 1px solid rgba(201, 164, 106, 0.17);
+}
+
+.footer-brand {
+    color: var(--gold-light);
+
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 2.5px;
+}
+
+.main-footer p,
+.main-footer > span {
+    color: #858078;
+
+    font-size: 8px;
+    font-weight: 500;
+    letter-spacing: 1.6px;
+    text-align: center;
+}
+
+
+/* =========================================
+   14. LARGE TABLETS AND SMALL LAPTOPS
+========================================= */
+
+@media (max-width: 1100px) {
+
+    .main-header {
+        padding: 0 4%;
+    }
+
+    .desktop-nav {
+        gap: 22px;
+    }
+
+    .desktop-nav a {
+        font-size: 16px;
+    }
+
+    .header-button {
+        padding: 12px 15px;
+        font-size: 8px;
+    }
+
+    .hero-title {
+        font-size: clamp(65px, 12vw, 145px);
+        letter-spacing: -5px;
+    }
+
+    .vehicle-specs {
+        width: 165px;
+    }
+
+    .spec-label {
+        font-size: 19px;
+    }
+
+    .collection-section {
+        padding-left: 6%;
+        padding-right: 6%;
+    }
+
+}
+
+
+/* =========================================
+   15. TABLET DESIGN
+========================================= */
+
+@media (max-width: 900px) {
+
+    html {
+        scroll-padding-top: 76px;
+    }
+
+    .main-header {
+        height: 82px;
+        padding: 0 5%;
+    }
+
+    .desktop-nav {
+        gap: 18px;
+    }
+
+    .desktop-nav a {
+        font-size: 15px;
+    }
+
+    .header-button {
+        display: none;
+    }
+
+    .hero-section {
+        min-height: 700px;
+    }
+
+    .hero-title {
+        top: 25%;
+        font-size: clamp(65px, 11vw, 110px);
+        letter-spacing: -4px;
+    }
+
+    .vehicle-information {
+        left: 4%;
+        right: 4%;
+    }
+
+    .vehicle-specs {
+        width: 145px;
+        gap: 24px;
+    }
+
+    .hero-bottom {
+        left: 4%;
+        right: 4%;
+    }
+
+    .collection-section {
+        padding: 95px 6%;
+    }
+
+    .about-section {
+        padding: 95px 7%;
+    }
+
+    .contact-section {
+        padding: 105px 7%;
+    }
+
+}
+
+
+/* =========================================
+   16. MOBILE NAVIGATION BREAKPOINT
+========================================= */
+
+@media (max-width: 700px) {
+
+    .main-header {
+        height: 76px;
+        padding: 0 5%;
+    }
+
+    .desktop-nav,
+    .header-button {
+        display: none;
+    }
+
+    .mobile-menu-button {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .mobile-nav {
+        top: 76px;
+    }
+
+    .brand-symbol {
+        width: 35px;
+        height: 35px;
+        font-size: 23px;
+    }
+
+    .brand-logo {
+        gap: 10px;
+    }
+
+    .brand-name {
+        font-size: 9px;
+        letter-spacing: 1.7px;
+    }
+
+}
+
+
+/* =========================================
+   17. MOBILE DESIGN
+========================================= */
+
+@media (max-width: 650px) {
+
+    /* Loading screen */
+
+    .loading-screen::before {
+        inset: 13px;
+    }
+
+    .loader-logo {
+        font-size: 45px;
+        letter-spacing: 6px;
+    }
+
+    .gold-text {
+        font-size: 10px;
+        letter-spacing: 7px;
+    }
+
+    .loader-subtitle {
+        font-size: 8px;
+        letter-spacing: 2.5px;
+    }
+
+    .loader-track {
+        margin-top: 32px;
+    }
+
+    .loader-bottom {
+        bottom: 28px;
+        font-size: 7px;
+        letter-spacing: 1.3px;
+    }
+
+
+    /* Hero section */
+
+    .hero-section {
+        min-height: 740px;
+        height: 95svh;
+        max-height: 950px;
+    }
+
+    .hero-image {
+        background-position: center center;
+    }
+
+    .hero-shade {
+        background:
+            linear-gradient(
+                0deg,
+                rgba(0, 0, 0, 0.91) 0%,
+                rgba(0, 0, 0, 0.35) 55%,
+                rgba(0, 0, 0, 0.55) 100%
+            );
+    }
+
+    .hero-title {
+        top: 23%;
+
+        padding: 0 12px;
+
+        font-size: clamp(43px, 10.5vw, 70px);
+        letter-spacing: -2px;
+        line-height: 0.95;
+        white-space: normal;
+    }
+
+    .title-second {
+        margin-top: 8px;
+    }
+
+
+    /* Vehicle specifications */
+
+    .vehicle-information {
+        top: auto;
+        bottom: 125px;
+
+        left: 6%;
+        right: 6%;
+
+        align-items: flex-end;
+        transform: none;
+    }
+
+    .vehicle-specs {
+        width: 46%;
+        gap: 18px;
+    }
+
+    .spec-label {
+        font-size: 17px;
+    }
+
+    .spec-line {
+        width: 40px;
+    }
+
+    .spec-item strong {
+        font-size: 12px;
+    }
+
+    .spec-item small {
+        font-size: 11px;
+    }
+
+    .specs-right {
+        align-items: flex-end;
+    }
+
+    .specs-right .spec-item {
+        align-items: flex-end;
+        text-align: right;
+    }
+
+
+    /* Hero bottom */
+
+    .hero-bottom {
+        left: 6%;
+        right: 6%;
+        bottom: 23px;
+
+        grid-template-columns: 1fr auto;
+        row-gap: 18px;
+    }
+
+    .hero-caption {
+        grid-column: 1 / -1;
+        grid-row: 1;
+    }
+
+    .caption-line {
+        margin-bottom: 9px;
+    }
+
+    .hero-caption p {
+        font-size: 12px;
+    }
+
+    .hero-controls {
+        grid-column: 1;
+        grid-row: 2;
+        gap: 10px;
+    }
+
+    .hero-controls button {
+        width: 31px;
+        height: 31px;
+    }
+
+    .scroll-link {
+        grid-column: 2;
+        grid-row: 2;
+        font-size: 8px;
+        letter-spacing: 1px;
+    }
+
+
+    /* Collection */
+
+    .collection-section {
+        padding: 75px 6%;
+    }
+
+    .collection-heading {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 25px;
+
+        padding-top: 30px;
+    }
+
+    .collection-heading h2 {
+        font-size: clamp(38px, 9vw, 47px);
+    }
+
+    .collection-intro {
+        margin-top: 25px;
+    }
+
+    .collection-intro p {
+        font-size: 13px;
+        line-height: 1.9;
+    }
+
+
+    /* About */
+
+    .about-section {
+        min-height: 500px;
+        padding: 80px 6%;
+        background-position: 60% center;
+    }
+
+    .about-content h2 {
+        font-size: clamp(43px, 10vw, 52px);
+    }
+
+    .about-content p {
+        font-size: 13px;
+        line-height: 1.9;
+    }
+
+
+    /* Contact */
+
+    .contact-section {
+        padding: 85px 6%;
+    }
+
+    .contact-section h2 {
+        font-size: clamp(43px, 10vw, 57px);
+    }
+
+    .contact-section p {
+        font-size: 13px;
+        line-height: 1.9;
+    }
+
+    .contact-section > a {
+        max-width: 100%;
+        padding: 17px 22px;
+        font-size: 8px;
+    }
+
+
+    /* Footer */
+
+    .main-footer {
+        flex-direction: column;
+        justify-content: center;
+        gap: 17px;
+
+        padding: 38px 5%;
+    }
+
+}
+
+
+/* =========================================
+   18. SMALL MOBILE SCREENS
+========================================= */
+
+@media (max-width: 380px) {
+
+    .brand-name {
+        font-size: 8px;
+        letter-spacing: 1.2px;
+    }
+
+    .brand-symbol {
+        width: 31px;
+        height: 31px;
+        font-size: 21px;
+    }
+
+    .loader-logo {
+        font-size: 39px;
+        letter-spacing: 4px;
+    }
+
+    .gold-text {
+        font-size: 9px;
+        letter-spacing: 5px;
+    }
+
+    .loader-bottom {
+        font-size: 6px;
+        letter-spacing: 1px;
+    }
+
+    .hero-section {
+        min-height: 700px;
+    }
+
+    .hero-title {
+        font-size: 42px;
+    }
+
+    .vehicle-information {
+        bottom: 120px;
+    }
+
+    .vehicle-specs {
+        gap: 15px;
+    }
+
+    .spec-label {
+        font-size: 15px;
+    }
+
+    .spec-item strong {
+        font-size: 11px;
+    }
+
+    .spec-item small {
+        font-size: 10px;
+    }
+
+    .hero-caption p {
+        font-size: 11px;
+    }
+
+    .scroll-link {
+        gap: 6px;
+        font-size: 7px;
+    }
+
+    .collection-heading h2 {
+        font-size: 37px;
+    }
+
+    .about-content h2 {
+        font-size: 43px;
+    }
+
+    .contact-section h2 {
+        font-size: 44px;
+    }
+
+}
+
+
+/* =========================================
+   19. LANDSCAPE MOBILE DEVICES
+========================================= */
+
+@media (max-width: 900px) and (orientation: landscape) {
+
+    .hero-section {
+        min-height: 620px;
+        height: 100svh;
+    }
+
+    .hero-title {
+        top: 21%;
+        font-size: clamp(55px, 9vw, 95px);
+    }
+
+    .vehicle-information {
+        top: 54%;
+    }
+
+    .vehicle-specs {
+        gap: 12px;
+    }
+
+    .hero-bottom {
+        bottom: 18px;
+    }
+
+    .hero-caption p {
+        font-size: 12px;
+    }
+
+}
+
+
+/* =========================================
+   20. VERY LARGE SCREENS
+========================================= */
+
+@media (min-width: 1600px) {
+
+    .main-header {
+        padding-left: max(6.5%, calc((100% - 1500px) / 2));
+        padding-right: max(6.5%, calc((100% - 1500px) / 2));
+    }
+
+    .collection-section,
+    .about-section,
+    .contact-section {
+        padding-left: max(8%, calc((100% - 1400px) / 2));
+        padding-right: max(8%, calc((100% - 1400px) / 2));
+    }
+
+    .hero-title {
+        font-size: clamp(190px, 12vw, 230px);
+    }
+
+}
+
+
+/* =========================================
+   21. ACCESSIBILITY
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+    }
+
+}
